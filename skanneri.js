@@ -3,7 +3,6 @@ const axios = require('axios');
 const fs = require('fs');
 const NTFY_KANAVA = 'jimi_levytutka_tre_99';
 const HINTARAJA = 20.0;
-// Suojatut osoitteet (eivät muutu kopioitaessa)
 const URLS = {
 ntfy: Buffer.from('aHR0cHM6Ly9udGZ5LnNoLw==', 'base64').toString() + NTFY_KANAVA,
 ax_mj: Buffer.from('aHR0cHM6Ly93d3cubGV2eWthdXBwYXguZmkvYXJ0aXN0L2phY2tzb25fbWljaGFlbC8=', 'base64').toString(),
@@ -194,7 +193,6 @@ console.log('Aikakone virhe:', sivuUrl, e.message);
 }
 }
 console.log('Aikakone valmis, osumia yhteensä nyt:', tulokset.length);
-// Poistetaan duplikaatit ja järjestetään halvimmasta kalleimpaan
 const kaikkiMap = new Map();
 tulokset.forEach(levy => kaikkiMap.set(levy.id, levy));
 const kaikkiLevyt = Array.from(kaikkiMap.values()).sort((a, b) => a.hintaNumero - b.hintaNumero);
