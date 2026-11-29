@@ -7,7 +7,7 @@ const HINTARAJA = 20.0;
 
 async function lahetaPushIlmoitus(otsikko, viesti, url) {
   try {
-    await axios.post('https://ntfy.sh' + NTFY_KANAVA, viesti, {
+  await axios.post('https://ntfy.sh' + '/' + NTFY_KANAVA, viesti, {
       headers: {
         'Title': otsikko,
         'Click': url,
@@ -48,6 +48,8 @@ async function aja() {
       console.log('Avataan Äx:', sivu.url);
       await page.goto(sivu.url, { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(3000);
+      const axTeksti = await page.evaluate(() => document.body.innerText);
+console.log('ÄX NÄKYMÄ:', axTeksti.replace(/\s+/g, ' ').slice(0, 350));
 
       // Klikataan mahdollinen evästenappi pois edestä
       try {
@@ -73,7 +75,7 @@ async function aja() {
           let nimi = a.innerText.replace(/\s+/g, ' ').replace(/\d+[,.]\d{2}\s*€/g, '').trim();
           if (!nimi || nimi.length < 2) {
             const m = teksti.match(/Jackson[^:]*:\s*([^•\n€]+)/i);
-            if (m && m[1]) nimi = m[1].trim();
+            if (m && m.at(1)) nimi = m.at(1).trim();
           }
           if (!nimi || nimi.length < 2) return;
 
@@ -125,7 +127,9 @@ async function aja() {
     try {
       console.log('Avataan Swamp ja haetaan:', haku.sana);
       await page.goto('https://swampmusic.com', { waitUntil: 'domcontentloaded', timeout: 25000 });
-      await page.waitForTimeout(2000);
+      await page.waitForTimeout(3500);
+      const swampTeksti = await page.evaluate(() => document.body.innerText);
+console.log('SWAMP NÄKYMÄ:', swampTeksti.replace(/\s+/g, ' ').slice(0, 350));
 
       try {
         await page.locator('button:has-text("Hyväksy"), button:has-text("Salli"), button:has-text("OK")').first().click({ timeout: 2000 });
