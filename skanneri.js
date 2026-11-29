@@ -13,7 +13,7 @@ const HEADERS = {
 
 async function lahetaPushIlmoitus(otsikko, viesti, url) {
   try {
-    await axios.post(`https://ntfy.sh{NTFY_KANAVA}`, viesti, {
+    await axios.post('https://ntfy.sh' + NTFY_KANAVA, viesti, {
       headers: {
         'Title': otsikko,
         'Click': url,
@@ -33,7 +33,7 @@ async function haeLevykauppaAx() {
 
   for (const haku of hakusanat) {
     try {
-      const url = `https://levykauppax.fi{haku}`;
+      const url = 'https://levykauppax.fi' + haku;
       const { data } = await axios.get(url, { headers: HEADERS });
       const $ = cheerio.load(data);
 
@@ -45,8 +45,9 @@ async function haeLevykauppaAx() {
         const teksti = (rivi.length ? rivi.text() : $(el).parent().text()).replace(/\s+/g, ' ').trim();
         const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
 
-        if (hintaMatch && hintaMatch[1]) {
-          const hintaStr = hintaMatch[1].replace(',', '.');
+        if (hintaMatch && hintaMatch.at(1)) {
+          const rawHinta = hintaMatch.at(1);
+          const hintaStr = rawHinta.replace(',', '.');
           const hintaNumero = parseFloat(hintaStr);
           const onLP = /\bLP\b|Vinyyli|12"|7"/i.test(teksti);
           const onCD = /\bCD\b/i.test(teksti);
@@ -56,25 +57,25 @@ async function haeLevykauppaAx() {
           let nimi = $(el).text().replace(/\s+/g, ' ').trim();
           if (!nimi || nimi.length < 2 || nimi.includes('€')) return;
 
-          const kokoUrl = `https://levykauppax.fi${href}`;
+          const kokoUrl = 'https://levykauppax.fi' + href;
 
           tulokset.push({
-            id: `ax-${kokoUrl}-${hintaStr}`,
+            id: 'ax-' + kokoUrl + '-' + hintaStr,
             artisti: haku.includes('michael') ? 'Michael Jackson' : 'The Jacksons',
-            nimi: onKaytetty ? `${nimi} (Käytetty)` : nimi,
-            formaatti,
-            hinta: `${hintaMatch[1]} €`,
-            hintaNumero,
+            nimi: onKaytetty ? nimi + ' (Käytetty)' : nimi,
+            formaatti: formaatti,
+            hinta: rawHinta + ' €',
+            hintaNumero: hintaNumero,
             kauppa: 'Levykauppa Äx (Tilattavissa Tre)',
             url: kokoUrl
           });
         }
       });
     } catch (e) {
-      console.log('Äx hakuvirhe:', url, e.message);
+      console.log('Äx hakuvirhe:', e.message);
     }
   }
-  console.log(`Äx löysi: ${tulokset.length} osumaa`);
+  console.log('Äx löysi: ' + tulokset.length + ' osumaa');
   return tulokset;
 }
 
@@ -99,16 +100,16 @@ async function haeAikakone() {
         const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
         if (/jackson/i.test(puhdas) && puhdas.length > 5 && puhdas.length < 250) {
           const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+)\s*e\b/i);
-          const arvo = hintaMatch ? (hintaMatch[1] || hintaMatch[2]) : null;
+          const arvo = hintaMatch ? (hintaMatch.at(1) || hintaMatch.at(2)) : null;
           const hintaNumero = arvo ? parseFloat(arvo.replace(',', '.')) : 999;
 
           tulokset.push({
-            id: `aikakone-${puhdas.slice(0, 40)}`,
+            id: 'aikakone-' + puhdas.slice(0, 40),
             artisti: 'Michael Jackson / Jacksons',
             nimi: puhdas,
             formaatti: /\bCD\b/i.test(puhdas) ? 'CD' : 'LP',
-            hinta: hintaNumero < 999 ? `${hintaNumero.toFixed(2).replace('.', ',')} €` : 'Katso lista',
-            hintaNumero,
+            hinta: hintaNumero < 999 ? hintaNumero.toFixed(2).replace('.', ',') + ' €' : 'Katso lista',
+            hintaNumero: hintaNumero,
             kauppa: 'Antikvariaatti Aikakone (Tampere)',
             url: sivuUrl
           });
@@ -118,7 +119,7 @@ async function haeAikakone() {
       console.log('Aikakone hakuvirhe:', sivuUrl, e.message);
     }
   }
-  console.log(`Aikakone löysi: ${tulokset.length} osumaa`);
+  console.log('Aikakone löysi: ' + tulokset.length + ' osumaa');
   return tulokset;
 }
 
@@ -129,7 +130,7 @@ async function haeSwamp() {
 
   for (const haku of hakusanat) {
     try {
-      const url = `https://swampmusic.com{haku}`;
+      const url = 'https://swampmusic.com' + haku;
       const { data } = await axios.get(url, { headers: HEADERS });
       const $ = cheerio.load(data);
 
@@ -139,15 +140,16 @@ async function haeSwamp() {
         const hintaTeksti = $(el).find('.price').text().trim();
         const hintaMatch = hintaTeksti.match(/(\d+[,.]\d{2})/);
 
-        if (nimi && hintaMatch && hintaMatch[1]) {
-          const hintaNumero = parseFloat(hintaMatch[1].replace(',', '.'));
+        if (nimi && hintaMatch && hintaMatch.at(1)) {
+          const rawHinta = hintaMatch.at(1);
+          const hintaNumero = parseFloat(rawHinta.replace(',', '.'));
           tulokset.push({
-            id: `swamp-${nimi}-${hintaMatch[1]}`,
+            id: 'swamp-' + nimi + '-' + rawHinta,
             artisti: haku.includes('michael') ? 'Michael Jackson' : 'The Jacksons',
-            nimi,
+            nimi: nimi,
             formaatti: /\bLP\b|VINYL|12"|7"/i.test(nimi) ? 'LP' : (/\bCD\b/i.test(nimi) ? 'CD' : 'MUU'),
-            hinta: `${hintaMatch[1]} €`,
-            hintaNumero,
+            hinta: rawHinta + ' €',
+            hintaNumero: hintaNumero,
             kauppa: 'Swamp Music (Tampere)',
             url: linkki || url
           });
@@ -157,7 +159,7 @@ async function haeSwamp() {
       console.log('Swamp hakuvirhe:', e.message);
     }
   }
-  console.log(`Swamp löysi: ${tulokset.length} osumaa`);
+  console.log('Swamp löysi: ' + tulokset.length + ' osumaa');
   return tulokset;
 }
 
@@ -186,15 +188,15 @@ async function aja() {
   for (const levy of kaikkiLevyt) {
     if (!vanhatIdt.has(levy.id) && levy.hintaNumero <= HINTARAJA) {
       await lahetaPushIlmoitus(
-        `Halpa MJ-levy (${levy.hinta})!`,
-        `${levy.nimi} – ${levy.kauppa}`,
+        'Halpa MJ-levy (' + levy.hinta + ')!',
+        levy.nimi + ' – ' + levy.kauppa,
         levy.url
       );
     }
   }
 
   fs.writeFileSync('levyt.json', JSON.stringify(kaikkiLevyt, null, 2));
-  console.log(`Valmis! Tallennettu yhteensä ${kaikkiLevyt.length} levyä.`);
+  console.log('Valmis! Tallennettu yhteensä ' + kaikkiLevyt.length + ' levyä.');
 }
 
 aja();
