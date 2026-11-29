@@ -5,14 +5,9 @@ const fs = require('fs');
 const NTFY_KANAVA = 'jimi_levytutka_tre_99';
 const HINTARAJA = 20.0;
 
-function teeUrl(osat) {
-  return osat.join('/');
-}
-
 async function lahetaPushIlmoitus(otsikko, viesti, url) {
   try {
-    const ntfyUrl = teeUrl(['https:', '', 'ntfy.sh', NTFY_KANAVA]);
-    await axios.post(ntfyUrl, viesti, {
+    await axios.post('https://ntfy.sh' + NTFY_KANAVA, viesti, {
       headers: {
         'Title': otsikko,
         'Click': url,
@@ -42,34 +37,48 @@ async function aja() {
   const tulokset = [];
 
   // 1. LEVYKAUPPA ÄX
-  const axSivut = [
-    { url: 'https://www.levykauppax.fi/artist/jackson_michael/', artisti: 'Michael Jackson' },
-    { url: 'https://www.levykauppax.fi/artist/jacksons/', artisti: 'The Jacksons' },
-    { url: 'https://www.levykauppax.fi/artist/jackson_5/', artisti: 'Jackson 5' }
+  const axPolut = [
+    { url: 'https://levykauppax.fi' + '/artist/jackson_michael/', artisti: 'Michael Jackson' },
+    { url: 'https://levykauppax.fi' + '/artist/jacksons/', artisti: 'The Jacksons' },
+    { url: 'https://levykauppax.fi' + '/artist/jackson_5/', artisti: 'Jackson 5' }
   ];
 
-  for (const sivu of axSivut) {
+  for (const sivu of axPolut) {
     try {
       console.log('Avataan Äx:', sivu.url);
       await page.goto(sivu.url, { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(3000);
 
+      // Klikataan mahdollinen evästenappi pois edestä
+      try {
+        await page.locator('button:has-text("Hyväksy"), button:has-text("Accept"), button:has-text("OK")').first().click({ timeout: 2000 });
+      } catch (e) {}
+
       const axLevyt = await page.evaluate((artistiNimi) => {
         const loydetyt = [];
-        document.querySelectorAll('li, article, .release, .product, tr, div').forEach(el => {
+        // Käydään läpi kaikki sivun tuoterivit/laatikot laajasti
+        const kaikki = Array.from(document.querySelectorAll('li, article, tr, div'));
+        kaikki.forEach(el => {
           const teksti = (el.innerText || '').replace(/\s+/g, ' ').trim();
-          if (teksti.length < 15 || teksti.length > 450 || !teksti.includes('€')) return;
+          if (teksti.length < 15 || teksti.length > 500 || !teksti.includes('€')) return;
+          if (!/jackson/i.test(teksti)) return;
 
-          const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
-          if (!hintaMatch) return;
+          const hinnat = teksti.match(/(\d+[,.]\d{2})\s*€/g);
+          if (!hinnat || hinnat.length === 0) return;
 
-          const linkkiEl = el.querySelector('a');
-          if (!linkkiEl || !linkkiEl.href) return;
+          const a = el.querySelector('a');
+          if (!a || !a.href) return;
 
-          const nimi = linkkiEl.innerText.replace(/\s+/g, ' ').trim();
-          if (!nimi || nimi.length < 2 || nimi.includes('€')) return;
+          // Poimitaan otsikko: joko linkin teksti tai teksti kaksoispisteen jälkeen
+          let nimi = a.innerText.replace(/\s+/g, ' ').replace(/\d+[,.]\d{2}\s*€/g, '').trim();
+          if (!nimi || nimi.length < 2) {
+            const m = teksti.match(/Jackson[^:]*:\s*([^•\n€]+)/i);
+            if (m && m[1]) nimi = m[1].trim();
+          }
+          if (!nimi || nimi.length < 2) return;
 
-          const onLP = /\b(2LP|3LP|LP|Vinyyli|12"|7")\b/i.test(teksti);
+          const viimeinenHinta = hinnat.at(-1).replace('€', '').trim();
+          const onLP = /\b(2LP|3LP|LP|Vinyyli|Vinyylisinglet|12"|7")\b/i.test(teksti);
           const onCD = /\b(2CD|3CD|CD)\b/i.test(teksti);
           const formaatti = onLP ? 'LP' : (onCD ? 'CD' : 'MUU');
           const onKaytetty = /Käytetty/i.test(teksti);
@@ -78,19 +87,18 @@ async function aja() {
             artisti: artistiNimi,
             nimi: onKaytetty && !/käytetty/i.test(nimi) ? nimi + ' (Käytetty)' : nimi,
             formaatti: formaatti,
-            rawHinta: hintaMatch.at(1),
-            url: linkkiEl.href
+            rawHinta: viimeinenHinta,
+            url: a.href
           });
         });
         return loydetyt;
       }, sivu.artisti);
 
       axLevyt.forEach(l => {
-        if (!l.rawHinta) return;
         const hintaNumero = parseFloat(l.rawHinta.replace(',', '.'));
         if (!isNaN(hintaNumero) && hintaNumero > 0) {
           tulokset.push({
-            id: 'ax-' + l.url + '-' + l.formaatti + '-' + l.rawHinta,
+            id: 'ax-' + l.nimi + '-' + l.formaatti + '-' + l.rawHinta,
             artisti: l.artisti,
             nimi: l.nimi,
             formaatti: l.formaatti,
@@ -107,7 +115,7 @@ async function aja() {
     }
   }
 
-// 2. SWAMP MUSIC (Avaa etusivun ja kirjoittaa hakukenttään)
+  // 2. SWAMP MUSIC (Tampere)
   const swampHakusanat = [
     { sana: 'Michael Jackson', artisti: 'Michael Jackson' },
     { sana: 'Jacksons', artisti: 'The Jacksons' }
@@ -116,35 +124,41 @@ async function aja() {
   for (const haku of swampHakusanat) {
     try {
       console.log('Avataan Swamp ja haetaan:', haku.sana);
-      await page.goto('https://www.swampmusic.com/', { waitUntil: 'domcontentloaded', timeout: 25000 });
+      await page.goto('https://swampmusic.com', { waitUntil: 'domcontentloaded', timeout: 25000 });
       await page.waitForTimeout(2000);
 
-      // Etsitään sivun hakukenttä, kirjoitetaan artisti ja painetaan Enter
-      const hakukentta = page.locator('input[type="search"], input[type="text"], input[placeholder*="Hae"], input[placeholder*="Search"]').first();
+      try {
+        await page.locator('button:has-text("Hyväksy"), button:has-text("Salli"), button:has-text("OK")').first().click({ timeout: 2000 });
+      } catch (e) {}
+
+      const hakukentta = page.locator('input[type="search"], input[type="text"], input[placeholder*="Hae"], input[placeholder*="Etsi"]').first();
       await hakukentta.fill(haku.sana);
       await hakukentta.press('Enter');
-      await page.waitForTimeout(3000);
+      await page.waitForTimeout(3500);
 
       const swampLevyt = await page.evaluate((artistiNimi) => {
         const loydetyt = [];
-        document.querySelectorAll('a').forEach(a => {
-          if (!a.href || !a.href.match(/\/p\d+-/)) return;
-          const kortti = a.closest('div, li, article') || a.parentElement;
-          const teksti = (kortti ? kortti.innerText : a.innerText).replace(/\s+/g, ' ').trim();
-          const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
-          const nimi = a.innerText.replace(/\s+/g, ' ').trim();
+        document.querySelectorAll('div, li, article').forEach(el => {
+          const teksti = (el.innerText || '').replace(/\s+/g, ' ').trim();
+          if (teksti.length < 15 || teksti.length > 400 || !teksti.includes('€')) return;
+          if (!/jackson/i.test(teksti)) return;
 
-          if (nimi && nimi.length > 2 && hintaMatch && /jackson/i.test(teksti)) {
-            const onLP = /\b(2LP|LP|VINYL|12"|7")\b/i.test(teksti);
-            const onCD = /\bCD\b/i.test(teksti);
-            loydetyt.push({
-              artisti: artistiNimi,
-              nimi: nimi,
-              formaatti: onLP ? 'LP' : (onCD ? 'CD' : 'MUU'),
-              rawHinta: hintaMatch.at(1),
-              url: a.href
-            });
-          }
+          const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
+          const a = el.querySelector('a');
+          if (!hintaMatch || !a || !a.href) return;
+
+          const nimi = a.innerText.replace(/\s+/g, ' ').replace(/\d+[,.]\d{2}\s*€/g, '').trim();
+          if (!nimi || nimi.length < 2) return;
+
+          const onLP = /\b(2LP|LP|VINYL|VINYYLI|12"|7")\b/i.test(teksti);
+          const onCD = /\bCD\b/i.test(teksti);
+          loydetyt.push({
+            artisti: artistiNimi,
+            nimi: nimi,
+            formaatti: onLP ? 'LP' : (onCD ? 'CD' : 'MUU'),
+            rawHinta: hintaMatch.at(1),
+            url: a.href
+          });
         });
         return loydetyt;
       }, haku.artisti);
@@ -154,7 +168,7 @@ async function aja() {
         const hintaNumero = parseFloat(l.rawHinta.replace(',', '.'));
         if (!isNaN(hintaNumero) && hintaNumero > 0) {
           tulokset.push({
-            id: 'swamp-' + l.url,
+            id: 'swamp-' + l.nimi + '-' + l.rawHinta,
             artisti: l.artisti,
             nimi: l.nimi,
             formaatti: l.formaatti,
@@ -171,22 +185,24 @@ async function aja() {
     }
   }
 
-  // 3. ANTIKVARIAATTI AIKAKONE (Tampere)
- const aikakoneSivut = [
-    'http://aikakoneantikva.com/soulfunk.html/',
-    'https://www.aikakoneantikva.com/cd-levyt.html',
-    'https://www.aikakoneantikva.com/ulkosing.html'
+  // 3. ANTIKVARIAATTI AIKAKONE (Playwright-selaimella, niin ei tule 403-estoa!)
+  const aikakoneSivut = [
+    'http://aikakoneantikva.com' + '/soulfunk.html',
+    'http://aikakoneantikva.com' + '/cd-levyt.html',
+    'http://aikakoneantikva.com' + '/ulkosing.html'
   ];
 
   for (const sivuUrl of aikakoneSivut) {
     try {
       console.log('Avataan Aikakone:', sivuUrl);
-      const res = await axios.get(sivuUrl, { responseType: 'arraybuffer', timeout: 10000 });
-      const html = res.data.toString('latin1');
-      const rivit = html.split(/<br\s*\/?>|<\/p>|<\/tr>|\n/i);
+      await page.goto(sivuUrl, { waitUntil: 'domcontentloaded', timeout: 20000 });
+      await page.waitForTimeout(1500);
+
+      const sivuTeksti = await page.evaluate(() => document.body.innerText);
+      const rivit = sivuTeksti.split('\n');
 
       for (const rivi of rivit) {
-        const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+        const puhdas = rivi.replace(/\s+/g, ' ').trim();
         if (/jackson,\s*(michael|jermaine|janet)|jacksons/i.test(puhdas) && puhdas.length > 5 && puhdas.length < 250) {
           const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+(?:[,.]\d{1,2})?)\s*e\b/i);
           const arvo = hintaMatch ? (hintaMatch.at(1) || hintaMatch.at(2)) : null;
@@ -196,7 +212,7 @@ async function aja() {
             id: 'aikakone-' + puhdas.slice(0, 45),
             artisti: 'Michael Jackson / Jacksons',
             nimi: puhdas,
-            formaatti: /\bCD\b|cdlevyt/i.test(puhdas + ' ' + sivuUrl) ? 'CD' : 'LP',
+            formaatti: /\bCD\b|cd-levyt/i.test(puhdas + ' ' + sivuUrl) ? 'CD' : 'LP',
             hinta: hintaNumero < 999 ? hintaNumero.toFixed(2).replace('.', ',') + ' €' : 'Katso lista',
             hintaNumero: hintaNumero,
             kauppa: 'Antikvariaatti Aikakone (Tampere)',
@@ -204,11 +220,13 @@ async function aja() {
           });
         }
       }
+      console.log('Aikakone sivu valmis, osumia yhteensä nyt:', tulokset.length);
     } catch (e) {
       console.log('Aikakone virhe:', sivuUrl, e.message);
     }
   }
-  console.log('Aikakone valmis, osumia yhteensä nyt:', tulokset.length);
+
+  await browser.close();
 
   // Poistetaan duplikaatit ja järjestetään halvimmasta kalleimpaan
   const kaikkiMap = new Map();
