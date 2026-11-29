@@ -1,1 +1,352 @@
-[]
+[
+  {
+    "id": "aikakone-Jackson, Jermaine: My name is Jermaine ex-/ex",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Jermaine: My name is Jermaine ex-/ex- Us-orig. gs co 5e",
+    "formaatti": "LP",
+    "hinta": "5,00 €",
+    "hintaNumero": 5,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://www.aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Jermaine: My name is Jermaine M-/ex ",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Jermaine: My name is Jermaine M-/ex Us-orig. gs co 6e",
+    "formaatti": "LP",
+    "hinta": "6,00 €",
+    "hintaNumero": 6,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://www.aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Janet: 1814 ex/ex- Saksa-orig. inn 6",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Janet: 1814 ex/ex- Saksa-orig. inn 6e",
+    "formaatti": "LP",
+    "hinta": "6,00 €",
+    "hintaNumero": 6,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://www.aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Michael: Farewell my summer love ex-",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Michael: Farewell my summer love ex-/ex- Motown-Saksa -84, juliste 7e",
+    "formaatti": "LP",
+    "hinta": "7,00 €",
+    "hintaNumero": 7,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://www.aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Ben CD-9,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Ben CD",
+    "formaatti": "CD",
+    "hinta": "9,95 €",
+    "hintaNumero": 9.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p53059-jackson-michael-ben-cd-fi.html"
+  },
+  {
+    "id": "aikakone-Jackson, Michael: Who is it +3 MAXI ex/ex Hol",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Michael: Who is it +3 MAXI ex/ex Hollanti-orig. 10e",
+    "formaatti": "LP",
+    "hinta": "10,00 €",
+    "hintaNumero": 10,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://www.aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Michael: Music and me ex/ex- Us-orig",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Michael: Music and me ex/ex- Us-orig. co 10e",
+    "formaatti": "LP",
+    "hinta": "10,00 €",
+    "hintaNumero": 10,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://www.aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Bad CD-14,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Bad CD",
+    "formaatti": "CD",
+    "hinta": "14,95 €",
+    "hintaNumero": 14.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42276-jackson-michael-bad-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Number ones CD-17,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Number ones CD",
+    "formaatti": "CD",
+    "hinta": "17,95 €",
+    "hintaNumero": 17.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42285-jackson-michael-number-ones-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Michael CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Michael CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p51108-jackson-michael-michael-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Blood on the dance floor CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Blood on the dance floor CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42277-jackson-michael-blood-on-the-dance-floor-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Dangerous CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Dangerous CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42278-jackson-michael-dangerous-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Invincible CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Invincible CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42282-jackson-michael-invincible-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Off the wall CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Off the wall CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42286-jackson-michael-off-the-wall-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Thriller CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Thriller CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42287-jackson-michael-thriller-cd-fi.html"
+  },
+  {
+    "id": "swamp-Michael Jackson - Michael: Songs from the Motion Picture CD-19,95",
+    "artisti": "Michael Jackson",
+    "nimi": "Michael Jackson - Michael: Songs from the Motion Picture CD",
+    "formaatti": "CD",
+    "hinta": "19,95 €",
+    "hintaNumero": 19.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p103762-michael-jackson-michael-songs-from-the-motion-picture-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Scream CD-19,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Scream CD",
+    "formaatti": "CD",
+    "hinta": "19,95 €",
+    "hintaNumero": 19.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p78197-jackson-michael-scream-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - History-Past present & future 2CD-21,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - History-Past present & future 2CD",
+    "formaatti": "MUU",
+    "hinta": "21,95 €",
+    "hintaNumero": 21.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42281-jackson-michael-history-past-present-future-2cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Live At Wembley July 16 1988 DVD-24,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Live At Wembley July 16 1988 DVD",
+    "formaatti": "MUU",
+    "hinta": "24,95 €",
+    "hintaNumero": 24.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p24390-jackson-michael-live-at-wembley-july-16-1988-dvd-fi.html"
+  },
+  {
+    "id": "swamp-Michael Jackson - Thriller LP Red & Black Marble Vinyl-33,95",
+    "artisti": "Michael Jackson",
+    "nimi": "Michael Jackson - Thriller LP Red & Black Marble Vinyl",
+    "formaatti": "LP",
+    "hinta": "33,95 €",
+    "hintaNumero": 33.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p105542-michael-jackson-thriller-lp-red-black-marble-vinyl-fi.html"
+  },
+  {
+    "id": "swamp-MICHAEL JACKSON - Thriller LP UUSI Epic Sony LTD RED AND BLACK MARBLE vinyl-33,95",
+    "artisti": "Michael Jackson",
+    "nimi": "MICHAEL JACKSON - Thriller LP UUSI Epic Sony LTD RED AND BLACK MARBLE vinyl",
+    "formaatti": "LP",
+    "hinta": "33,95 €",
+    "hintaNumero": 33.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p87547-michael-jackson-thriller-lp-uusi-epic-sony-ltd-red-and-black-marble-vinyl-fi.html"
+  },
+  {
+    "id": "swamp-MICHAEL JACKSON - Bad LP UUSI Epic-33,95",
+    "artisti": "Michael Jackson",
+    "nimi": "MICHAEL JACKSON - Bad LP UUSI Epic",
+    "formaatti": "LP",
+    "hinta": "33,95 €",
+    "hintaNumero": 33.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p105694-michael-jackson-bad-lp-uusi-epic-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Bad LP Epic-33,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Bad LP Epic",
+    "formaatti": "LP",
+    "hinta": "33,95 €",
+    "hintaNumero": 33.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p62287-jackson-michael-bad-lp-epic-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Off The Wall LP Epic-33,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Off The Wall LP Epic",
+    "formaatti": "LP",
+    "hinta": "33,95 €",
+    "hintaNumero": 33.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p62290-jackson-michael-off-the-wall-lp-epic-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Thriller LP-33,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Thriller LP",
+    "formaatti": "LP",
+    "hinta": "33,95 €",
+    "hintaNumero": 33.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p84575-jackson-michael-thriller-lp-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Number ones 2LP-34,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Number ones 2LP",
+    "formaatti": "LP",
+    "hinta": "34,95 €",
+    "hintaNumero": 34.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p103034-jackson-michael-number-ones-2lp-fi.html"
+  },
+  {
+    "id": "swamp-Michael Jackson - Michael: Songs from the Motion Picture 2LP-36,95",
+    "artisti": "The Jacksons",
+    "nimi": "Michael Jackson - Michael: Songs from the Motion Picture 2LP",
+    "formaatti": "LP",
+    "hinta": "36,95 €",
+    "hintaNumero": 36.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p103760-michael-jackson-michael-songs-from-the-motion-picture-2lp-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Dangerous 2LP SONY-39,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Dangerous 2LP SONY",
+    "formaatti": "LP",
+    "hinta": "39,95 €",
+    "hintaNumero": 39.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p62288-jackson-michael-dangerous-2lp-sony-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Number ones 2LP RED VINYL-39,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Number ones 2LP RED VINYL",
+    "formaatti": "LP",
+    "hinta": "39,95 €",
+    "hintaNumero": 39.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p103035-jackson-michael-number-ones-2lp-red-vinyl-fi.html"
+  },
+  {
+    "id": "swamp-Michael Jackson - Michael: Songs from the Motion Picture 2LP Transparent Black Ice Vinyl-42,95",
+    "artisti": "The Jacksons",
+    "nimi": "Michael Jackson - Michael: Songs from the Motion Picture 2LP Transparent Black Ice Vinyl",
+    "formaatti": "LP",
+    "hinta": "42,95 €",
+    "hintaNumero": 42.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p103761-michael-jackson-michael-songs-from-the-motion-picture-2lp-transparent-black-ice--fi.html"
+  },
+  {
+    "id": "swamp-Michael Jackson - Invincible 2LP-42,95",
+    "artisti": "Michael Jackson",
+    "nimi": "Michael Jackson - Invincible 2LP",
+    "formaatti": "LP",
+    "hinta": "42,95 €",
+    "hintaNumero": 42.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p105456-michael-jackson-invincible-2lp-fi.html"
+  },
+  {
+    "id": "swamp-Tuotehaku-42,95",
+    "artisti": "The Jacksons",
+    "nimi": "Tuotehaku",
+    "formaatti": "LP",
+    "hinta": "42,95 €",
+    "hintaNumero": 42.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/product-search-t1-p1-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - History: Continues 2LP Pic Disc-49,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - History: Continues 2LP Pic Disc",
+    "formaatti": "LP",
+    "hinta": "49,95 €",
+    "hintaNumero": 49.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p89925-jackson-michael-history-continues-2lp-pic-disc-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Dangerous 2LP SONY RED VINYL-55,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Dangerous 2LP SONY RED VINYL",
+    "formaatti": "LP",
+    "hinta": "55,95 €",
+    "hintaNumero": 55.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p104254-jackson-michael-dangerous-2lp-sony-red-vinyl-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Xscape 2LP-58,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Xscape 2LP",
+    "formaatti": "LP",
+    "hinta": "58,95 €",
+    "hintaNumero": 58.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p63280-jackson-michael-xscape-2lp-fi.html"
+  }
+]
