@@ -17,6 +17,7 @@ jobs:
         with:
           node-version: '20'
       - run: npm install
+      - run: npx playwright install chromium
       - run: node skanneri.js
       - name: Tallenna tulokset
         run: |
