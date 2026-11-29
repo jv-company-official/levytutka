@@ -5,6 +5,11 @@ const fs = require('fs');
 const NTFY_KANAVA = 'jimi_levytutka_tre_99';
 const HINTARAJA = 20.0;
 
+const HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+  'Accept-Language': 'fi-FI,fi;q=0.9,en;q=0.8'
+};
+
 async function lahetaPushIlmoitus(otsikko, viesti, url) {
   try {
     await axios.post(`https://ntfy.sh{NTFY_KANAVA}`, viesti, {
@@ -20,7 +25,7 @@ async function lahetaPushIlmoitus(otsikko, viesti, url) {
   }
 }
 
-// 1. Levykauppa Äx (Koko valikoima: tilattavissa Tampereelle)
+// 1. Levykauppa Äx
 async function haeLevykauppaAx() {
   const tulokset = [];
   const osoitteet = [
@@ -31,113 +36,132 @@ async function haeLevykauppaAx() {
 
   for (const url of osoitteet) {
     try {
-      const { data } = await axios.get(url, { headers: { 'User-Agent': 'Mozilla/5.0' } });
+      const { data } = await axios.get(url, { headers: HEADERS });
       const $ = cheerio.load(data);
 
-      $('.product-list-item, .release-item, article').each((i, el) => {
-        const teksti = $(el).text().replace(/\s+/g, ' ').trim();
-        const linkki = $(el).find('a').attr('href');
+      // Käydään läpi kaikki linkit, jotka johtavat julkaisuun (/artist/.../ tai /single/ tai /album/)
+      $('a').each((i, el) => {
+        const href = $(el).attr('href') || '';
+        if (!href.includes('/artist/') && !href.includes('/release/')) return;
+
+        // Etsitään ympäröivä tuotekortti tai rivielementti
+        const kortti = $(el).closest('div, li, article, tr');
+        const teksti = kortti.text().replace(/\s+/g, ' ').trim();
         const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
 
-        if (hintaMatch && linkki) {
-          const hintaStr = hintaMatch.replace(',', '.');
+        if (hintaMatch && teksti.length < 400) {
+          const hintaStr = hintaMatch[1].replace(',', '.');
           const hintaNumero = parseFloat(hintaStr);
-          const onLP = /LP|Vinyyli|12"|7"/i.test(teksti);
-          const onCD = /CD/i.test(teksti);
+          const onLP = /\bLP\b|Vinyyli|12"|7"/i.test(teksti);
+          const onCD = /\bCD\b/i.test(teksti);
           const formaatti = onLP ? 'LP' : (onCD ? 'CD' : 'MUU');
           const onKaytetty = /Käytetty/i.test(teksti);
 
-          const nimi = $(el).find('h2, h3, .title, .release-title').first().text().trim() || teksti.slice(0, 60);
-          const kokoUrl = linkki.startsWith('http') ? linkki : `https://levykauppax.fi${linkki}`;
+          let nimi = $(el).text().replace(/\s+/g, ' ').trim();
+          if (!nimi || nimi.length < 2) return;
 
-          if (nimi && hintaNumero > 0) {
-            tulokset.push({
-              id: `ax-${kokoUrl}-${hintaStr}`,
-              artisti: url.includes('jackson_michael') ? 'Michael Jackson' : 'The Jacksons / Jackson 5',
-              nimi: onKaytetty ? `${nimi} (Käytetty)` : nimi,
-              formaatti,
-              hinta: `${hintaMatch} €`,
-              hintaNumero,
-              kauppa: 'Levykauppa Äx (Tilattavissa Tre)',
-              url: kokoUrl
-            });
-          }
+          const kokoUrl = href.startsWith('http') ? href : `https://levykauppax.fi${href}`;
+
+          tulokset.push({
+            id: `ax-${kokoUrl}-${hintaStr}`,
+            artisti: url.includes('jackson_michael') ? 'Michael Jackson' : 'The Jacksons / Jackson 5',
+            nimi: onKaytetty ? `${nimi} (Käytetty)` : nimi,
+            formaatti,
+            hinta: `${hintaMatch[1]} €`,
+            hintaNumero,
+            kauppa: 'Levykauppa Äx (Tilattavissa Tre)',
+            url: kokoUrl
+          });
         }
       });
     } catch (e) {
-      console.log('Äx hakuvirhe:', e.message);
+      console.log('Äx hakuvirhe:', url, e.message);
     }
   }
+  console.log(`Äx löysi: ${tulokset.length} osumaa`);
   return tulokset;
 }
 
 // 2. Antikvariaatti Aikakone (Tampere)
 async function haeAikakone() {
   const tulokset = [];
-  try {
-    const { data } = await axios.get('https://aikakoneantikva.com', {
-      responseType: 'arraybuffer',
-      headers: { 'User-Agent': 'Mozilla/5.0' }
-    });
-    const html = data.toString('latin1');
-    const rivit = html.split(/<br\s*\/?>|\n/i);
+  const sivut = [
+    'https://aikakoneantikva.com',
+    'https://aikakoneantikva.com'
+  ];
 
-    for (const rivi of rivit) {
-      const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-      if (/jackson/i.test(puhdas)) {
-        const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+)\s*e\b/i);
-        const arvo = hintaMatch ? (hintaMatch || hintaMatch) : null;
-        const hintaNumero = arvo ? parseFloat(arvo.replace(',', '.')) : 0;
-        tulokset.push({
-          id: `aikakone-${puhdas.slice(0, 30)}`,
-          artisti: 'Michael Jackson / Jacksons',
-          nimi: puhdas,
-          formaatti: /CD/i.test(puhdas) ? 'CD' : 'LP',
-          hinta: hintaNumero > 0 ? `${hintaNumero.toFixed(2).replace('.', ',')} €` : 'Katso sivu',
-          hintaNumero: hintaNumero || 999,
-          kauppa: 'Antikvariaatti Aikakone (Tampere)',
-          url: 'https://aikakoneantikva.com'
-        });
+  for (const sivuUrl of sivut) {
+    try {
+      const { data } = await axios.get(sivuUrl, {
+        responseType: 'arraybuffer',
+        headers: HEADERS
+      });
+      const html = data.toString('latin1');
+      const rivit = html.split(/<br\s*\/?>|<\/p>|<\/tr>|\n/i);
+
+      for (const rivi of rivit) {
+        const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+        if (/jackson/i.test(puhdas) && puhdas.length > 5 && puhdas.length < 250) {
+          const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+)\s*e\b/i);
+          const arvo = hintaMatch ? (hintaMatch[1] || hintaMatch[2]) : null;
+          const hintaNumero = arvo ? parseFloat(arvo.replace(',', '.')) : 999;
+
+          tulokset.push({
+            id: `aikakone-${puhdas.slice(0, 40)}`,
+            artisti: 'Michael Jackson / Jacksons',
+            nimi: puhdas,
+            formaatti: /\bCD\b/i.test(puhdas) ? 'CD' : 'LP',
+            hinta: hintaNumero < 999 ? `${hintaNumero.toFixed(2).replace('.', ',')} €` : 'Katso lista',
+            hintaNumero,
+            kauppa: 'Antikvariaatti Aikakone (Tampere)',
+            url: sivuUrl
+          });
+        }
       }
+    } catch (e) {
+      console.log('Aikakone hakuvirhe:', sivuUrl, e.message);
     }
-  } catch (e) {
-    console.log('Aikakone hakuvirhe:', e.message);
   }
+  console.log(`Aikakone löysi: ${tulokset.length} osumaa`);
   return tulokset;
 }
 
 // 3. Swamp Music (Tampere)
 async function haeSwamp() {
   const tulokset = [];
-  try {
-    const { data } = await axios.get('https://swampmusic.com', {
-      headers: { 'User-Agent': 'Mozilla/5.0' }
-    });
-    const $ = cheerio.load(data);
+  const hakusanat = ['michael+jackson', 'jacksons'];
 
-    $('.product-layout, .product-thumb').each((i, el) => {
-      const nimi = $(el).find('.caption h4 a, .name a').text().trim();
-      const linkki = $(el).find('.caption h4 a, .name a').attr('href');
-      const hintaTeksti = $(el).find('.price').text().trim();
-      const hintaMatch = hintaTeksti.match(/(\d+[,.]\d{2})/);
+  for (const haku of hakusanat) {
+    try {
+      const url = `https://swampmusic.com{haku}`;
+      const { data } = await axios.get(url, { headers: HEADERS });
+      const $ = cheerio.load(data);
 
-      if (nimi && hintaMatch) {
-        const hintaNumero = parseFloat(hintaMatch.replace(',', '.'));
-        tulokset.push({
-          id: `swamp-${nimi}-${hintaMatch}`,
-          artisti: 'Michael Jackson',
-          nimi,
-          formaatti: /LP|VINYL/i.test(nimi) ? 'LP' : (/CD/i.test(nimi) ? 'CD' : 'MUU'),
-          hinta: `${hintaMatch} €`,
-          hintaNumero,
-          kauppa: 'Swamp Music (Tampere)',
-          url: linkki || 'https://swampmusic.com'
-        });
-      }
-    });
-  } catch (e) {
-    console.log('Swamp hakuvirhe:', e.message);
+      $('.product-layout, .product-thumb, .product-grid, .product-list').each((i, el) => {
+        const nimi = $(el).find('h4 a, .name a, .caption a').first().text().trim();
+        const linkki = $(el).find('h4 a, .name a, .caption a').first().attr('href');
+        const hintaTeksti = $(el).find('.price').text().trim();
+        const hintaMatch = hintaTeksti.match(/(\d+[,.]\d{2})/);
+
+        if (nimi && hintaMatch) {
+          const hintaNumero = parseFloat(hintaMatch[1].replace(',', '.'));
+          tulokset.push({
+            id: `swamp-${nimi}-${hintaMatch[1]}`,
+            artisti: haku.includes('michael') ? 'Michael Jackson' : 'The Jacksons',
+            nimi,
+            formaatti: /\bLP\b|VINYL|12"|7"/i.test(nimi) ? 'LP' : (/\bCD\b/i.test(nimi) ? 'CD' : 'MUU'),
+            hinta: `${hintaMatch[1]} €`,
+            hintaNumero,
+            kauppa: 'Swamp Music (Tampere)',
+            url: linkki || url
+          });
+        }
+      });
+    } catch (e) {
+      console.log('Swamp hakuvirhe:', e.message);
+    }
   }
+  console.log(`Swamp löysi: ${tulokset.length} osumaa`);
   return tulokset;
 }
 
@@ -174,7 +198,7 @@ async function aja() {
   }
 
   fs.writeFileSync('levyt.json', JSON.stringify(kaikkiLevyt, null, 2));
-  console.log(`Valmis! Tallennettu ${kaikkiLevyt.length} levyä.`);
+  console.log(`Valmis! Tallennettu yhteensä ${kaikkiLevyt.length} levyä.`);
 }
 
 aja();
