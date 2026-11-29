@@ -1,0 +1,27 @@
+name: Hae MJ Levyt
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  skannaa:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: npm install
+      - run: node skanneri.js
+      - name: Tallenna tulokset
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "Levytutka Botti"
+          git add levyt.json
+          git commit -m "Päivitetty levylista" || exit 0
+          git push
