@@ -1,6 +1,5 @@
 const { chromium } = require('playwright');
 const axios = require('axios');
-const cheerio = require('cheerio');
 const fs = require('fs');
 
 const NTFY_KANAVA = 'jimi_levytutka_tre_99';
@@ -37,7 +36,7 @@ async function aja() {
 
   const tulokset = [];
 
-  // 1. LEVYKAUPPA ÄX (domcontentloaded ei jää odottamaan mainoksia!)
+  // 1. LEVYKAUPPA ÄX
   const axSivut = [
     { url: 'https://levykauppax.fi', artisti: 'Michael Jackson' },
     { url: 'https://levykauppax.fi', artisti: 'The Jacksons' },
@@ -57,7 +56,7 @@ async function aja() {
           if (teksti.length < 15 || teksti.length > 450 || !teksti.includes('€')) return;
 
           const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
-          if (!hintaMatch) return;
+          if (!hintaMatch || !hintaMatch.at(1)) return;
 
           const linkkiEl = el.querySelector('a[href*="/artist/"], a[href*="/release/"], a[href*="/single/"]');
           if (!linkkiEl) return;
@@ -74,7 +73,7 @@ async function aja() {
             artisti: artistiNimi,
             nimi: onKaytetty && !/käytetty/i.test(nimi) ? nimi + ' (Käytetty)' : nimi,
             formaatti: formaatti,
-            rawHinta: hintaMatch[1],
+            rawHinta: hintaMatch.at(1),
             url: linkkiEl.href
           });
         });
@@ -123,14 +122,14 @@ async function aja() {
           const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
           const nimi = a.innerText.replace(/\s+/g, ' ').trim();
 
-          if (nimi && nimi.length > 2 && hintaMatch && /jackson/i.test(teksti)) {
+          if (nimi && nimi.length > 2 && hintaMatch && hintaMatch.at(1) && /jackson/i.test(teksti)) {
             const onLP = /\b(2LP|LP|VINYL|12"|7")\b/i.test(teksti);
             const onCD = /\bCD\b/i.test(teksti);
             loydetyt.push({
               artisti: artistiNimi,
               nimi: nimi,
               formaatti: onLP ? 'LP' : (onCD ? 'CD' : 'MUU'),
-              rawHinta: hintaMatch[1],
+              rawHinta: hintaMatch.at(1),
               url: a.href
             });
           }
@@ -161,44 +160,43 @@ async function aja() {
 
   await browser.close();
 
-  // 3. ANTIKVARIAATTI AIKAKONE (Tampere)
-  try {
-    const aikakoneSivut = [
-      'https://aikakoneantikva.com',
-      'https://aikakoneantikva.com',
-      'https://aikakoneantikva.com',
-      'https://aikakoneantikva.com'
-    ];
+  // 3. ANTIKVARIAATTI AIKAKONE (Tampere - oikeat osoitteet ilman väliviivaa)
+  const aikakoneSivut = [
+    'http://aikakoneantikva.com',
+    'http://aikakoneantikva.com',
+    'http://aikakoneantikva.com'
+  ];
 
-    for (const sivuUrl of aikakoneSivut) {
-      try {
-        const res = await axios.get(sivuUrl, { responseType: 'arraybuffer', timeout: 10000 });
-        const html = res.data.toString('latin1');
-        const rivit = html.split(/<br\s*\/?>|<\/p>|<\/tr>|\n/i);
-        for (const rivi of rivit) {
-          const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
-          if (/jackson/i.test(puhdas) && puhdas.length > 5 && puhdas.length < 250) {
-            const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+)\s*e\b/i);
-            const arvo = hintaMatch ? (hintaMatch[1] || hintaMatch[2]) : null;
-            const hintaNumero = arvo ? parseFloat(arvo.replace(',', '.')) : 999;
-            tulokset.push({
-              id: 'aikakone-' + puhdas.slice(0, 45),
-              artisti: 'Michael Jackson / Jacksons',
-              nimi: puhdas,
-              formaatti: /\bCD\b|cd-levyt/i.test(puhdas + ' ' + sivuUrl) ? 'CD' : 'LP',
-              hinta: hintaNumero < 999 ? hintaNumero.toFixed(2).replace('.', ',') + ' €' : 'Katso lista',
-              hintaNumero: hintaNumero,
-              kauppa: 'Antikvariaatti Aikakone (Tampere)',
-              url: sivuUrl
-            });
-          }
+  for (const sivuUrl of aikakoneSivut) {
+    try {
+      const res = await axios.get(sivuUrl, { responseType: 'arraybuffer', timeout: 10000 });
+      const html = res.data.toString('latin1');
+      const rivit = html.split(/<br\s*\/?>|<\/p>|<\/tr>|\n/i);
+
+      for (const rivi of rivit) {
+        const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
+        if (/jackson,\s*(michael|jermaine|janet)|jacksons/i.test(puhdas) && puhdas.length > 5 && puhdas.length < 250) {
+          const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+(?:[,.]\d{1,2})?)\s*e\b/i);
+          const arvo = hintaMatch ? (hintaMatch.at(1) || hintaMatch.at(2)) : null;
+          const hintaNumero = arvo ? parseFloat(arvo.replace(',', '.')) : 999;
+
+          tulokset.push({
+            id: 'aikakone-' + puhdas.slice(0, 45),
+            artisti: 'Michael Jackson / Jacksons',
+            nimi: puhdas,
+            formaatti: /\bCD\b|cdlevyt/i.test(puhdas + ' ' + sivuUrl) ? 'CD' : 'LP',
+            hinta: hintaNumero < 999 ? hintaNumero.toFixed(2).replace('.', ',') + ' €' : 'Katso lista',
+            hintaNumero: hintaNumero,
+            kauppa: 'Antikvariaatti Aikakone (Tampere)',
+            url: sivuUrl
+          });
         }
-      } catch (e) {}
+      }
+    } catch (e) {
+      console.log('Aikakone sivu ohitettu:', sivuUrl);
     }
-    console.log('Aikakone valmis, osumia yhteensä nyt:', tulokset.length);
-  } catch (e) {
-    console.log('Aikakone virhe:', e.message);
   }
+  console.log('Aikakone valmis, osumia yhteensä nyt:', tulokset.length);
 
   // Poistetaan duplikaatit ja järjestetään halvimmasta kalleimpaan
   const kaikkiMap = new Map();
