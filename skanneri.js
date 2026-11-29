@@ -26,7 +26,7 @@ async function lahetaPushIlmoitus(otsikko, viesti, url) {
   }
 }
 
-// 1. Levykauppa Äx (Hakutulokset: uudet ja käytetyt)
+// 1. Levykauppa Äx
 async function haeLevykauppaAx() {
   const tulokset = [];
   const hakusanat = ['michael+jackson', 'jacksons'];
@@ -37,18 +37,16 @@ async function haeLevykauppaAx() {
       const { data } = await axios.get(url, { headers: HEADERS });
       const $ = cheerio.load(data);
 
-      // Käydään läpi kaikki sivun tuoterivit / -laatikot
       $('a').each((i, el) => {
         const href = $(el).attr('href') || '';
-        // Äxän tuotelinkit ovat muotoa /artist/artisti/albumi/ tai /single/...
         if (!href.match(/^\/(artist|single|album|dvd|book|merch)\/[^/]+\/[^/]+/)) return;
 
         const rivi = $(el).closest('tr, li, .product-list-item, .release-item, div[class*="product"], div[class*="release"], div[class*="item"]');
         const teksti = (rivi.length ? rivi.text() : $(el).parent().text()).replace(/\s+/g, ' ').trim();
         const hintaMatch = teksti.match(/(\d+[,.]\d{2})\s*€/);
 
-        if (hintaMatch) {
-          const hintaStr = hintaMatch.replace(',', '.');
+        if (hintaMatch && hintaMatch[1]) {
+          const hintaStr = hintaMatch[1].replace(',', '.');
           const hintaNumero = parseFloat(hintaStr);
           const onLP = /\bLP\b|Vinyyli|12"|7"/i.test(teksti);
           const onCD = /\bCD\b/i.test(teksti);
@@ -65,7 +63,7 @@ async function haeLevykauppaAx() {
             artisti: haku.includes('michael') ? 'Michael Jackson' : 'The Jacksons',
             nimi: onKaytetty ? `${nimi} (Käytetty)` : nimi,
             formaatti,
-            hinta: `${hintaMatch} €`,
+            hinta: `${hintaMatch[1]} €`,
             hintaNumero,
             kauppa: 'Levykauppa Äx (Tilattavissa Tre)',
             url: kokoUrl
@@ -101,7 +99,7 @@ async function haeAikakone() {
         const puhdas = rivi.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim();
         if (/jackson/i.test(puhdas) && puhdas.length > 5 && puhdas.length < 250) {
           const hintaMatch = puhdas.match(/(\d+(?:[,.]\d{1,2})?)\s*€|(\d+)\s*e\b/i);
-          const arvo = hintaMatch ? (hintaMatch || hintaMatch) : null;
+          const arvo = hintaMatch ? (hintaMatch[1] || hintaMatch[2]) : null;
           const hintaNumero = arvo ? parseFloat(arvo.replace(',', '.')) : 999;
 
           tulokset.push({
@@ -141,14 +139,14 @@ async function haeSwamp() {
         const hintaTeksti = $(el).find('.price').text().trim();
         const hintaMatch = hintaTeksti.match(/(\d+[,.]\d{2})/);
 
-        if (nimi && hintaMatch) {
-          const hintaNumero = parseFloat(hintaMatch.replace(',', '.'));
+        if (nimi && hintaMatch && hintaMatch[1]) {
+          const hintaNumero = parseFloat(hintaMatch[1].replace(',', '.'));
           tulokset.push({
-            id: `swamp-${nimi}-${hintaMatch}`,
+            id: `swamp-${nimi}-${hintaMatch[1]}`,
             artisti: haku.includes('michael') ? 'Michael Jackson' : 'The Jacksons',
             nimi,
             formaatti: /\bLP\b|VINYL|12"|7"/i.test(nimi) ? 'LP' : (/\bCD\b/i.test(nimi) ? 'CD' : 'MUU'),
-            hinta: `${hintaMatch} €`,
+            hinta: `${hintaMatch[1]} €`,
             hintaNumero,
             kauppa: 'Swamp Music (Tampere)',
             url: linkki || url
