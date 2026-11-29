@@ -1,1 +1,62 @@
-[]
+[
+  {
+    "id": "aikakone-Jackson, Jermaine: My name is Jermaine ex-/ex",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Jermaine: My name is Jermaine ex-/ex- Us-orig. gs co 5e",
+    "formaatti": "LP",
+    "hinta": "5,00 €",
+    "hintaNumero": 5,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Jermaine: My name is Jermaine M-/ex ",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Jermaine: My name is Jermaine M-/ex Us-orig. gs co 6e",
+    "formaatti": "LP",
+    "hinta": "6,00 €",
+    "hintaNumero": 6,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Janet: 1814 ex/ex- Saksa-orig. inn 6",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Janet: 1814 ex/ex- Saksa-orig. inn 6e",
+    "formaatti": "LP",
+    "hinta": "6,00 €",
+    "hintaNumero": 6,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Michael: Farewell my summer love ex-",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Michael: Farewell my summer love ex-/ex- Motown-Saksa -84, juliste 7e",
+    "formaatti": "LP",
+    "hinta": "7,00 €",
+    "hintaNumero": 7,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Michael: Who is it +3 MAXI ex/ex Hol",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Michael: Who is it +3 MAXI ex/ex Hollanti-orig. 10e",
+    "formaatti": "LP",
+    "hinta": "10,00 €",
+    "hintaNumero": 10,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://aikakoneantikva.com/soulfunk.html"
+  },
+  {
+    "id": "aikakone-Jackson, Michael: Music and me ex/ex- Us-orig",
+    "artisti": "Michael Jackson / Jacksons",
+    "nimi": "Jackson, Michael: Music and me ex/ex- Us-orig. co 10e",
+    "formaatti": "LP",
+    "hinta": "10,00 €",
+    "hintaNumero": 10,
+    "kauppa": "Antikvariaatti Aikakone (Tampere)",
+    "url": "http://aikakoneantikva.com/soulfunk.html"
+  }
+]
