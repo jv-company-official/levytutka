@@ -40,16 +40,6 @@
     "url": "http://www.aikakoneantikva.com/soulfunk.html"
   },
   {
-    "id": "swamp-JACKSON MICHAEL - Ben CD-9,95",
-    "artisti": "Michael Jackson",
-    "nimi": "JACKSON MICHAEL - Ben CD",
-    "formaatti": "CD",
-    "hinta": "9,95 €",
-    "hintaNumero": 9.95,
-    "kauppa": "Swamp Music (Tampere)",
-    "url": "https://www.swampmusic.com/p53059-jackson-michael-ben-cd-fi.html"
-  },
-  {
     "id": "aikakone-Jackson, Michael: Who is it +3 MAXI ex/ex Hol",
     "artisti": "Michael Jackson / Jacksons",
     "nimi": "Jackson, Michael: Who is it +3 MAXI ex/ex Hollanti-orig. 10e",
@@ -70,16 +60,6 @@
     "url": "http://www.aikakoneantikva.com/soulfunk.html"
   },
   {
-    "id": "swamp-JACKSON MICHAEL - Bad CD-14,95",
-    "artisti": "Michael Jackson",
-    "nimi": "JACKSON MICHAEL - Bad CD",
-    "formaatti": "CD",
-    "hinta": "14,95 €",
-    "hintaNumero": 14.95,
-    "kauppa": "Swamp Music (Tampere)",
-    "url": "https://www.swampmusic.com/p42276-jackson-michael-bad-cd-fi.html"
-  },
-  {
     "id": "swamp-JACKSON MICHAEL - Number ones CD-17,95",
     "artisti": "Michael Jackson",
     "nimi": "JACKSON MICHAEL - Number ones CD",
@@ -98,6 +78,16 @@
     "hintaNumero": 18.95,
     "kauppa": "Swamp Music (Tampere)",
     "url": "https://www.swampmusic.com/p51108-jackson-michael-michael-cd-fi.html"
+  },
+  {
+    "id": "swamp-JACKSON MICHAEL - Bad CD-18,95",
+    "artisti": "Michael Jackson",
+    "nimi": "JACKSON MICHAEL - Bad CD",
+    "formaatti": "CD",
+    "hinta": "18,95 €",
+    "hintaNumero": 18.95,
+    "kauppa": "Swamp Music (Tampere)",
+    "url": "https://www.swampmusic.com/p42276-jackson-michael-bad-cd-fi.html"
   },
   {
     "id": "swamp-JACKSON MICHAEL - Blood on the dance floor CD-18,95",
